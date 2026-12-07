@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f5f0e6">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="记得 · 泡泡记事，把今天的小事轻轻放进泡泡里。">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <title>记得 · 泡泡记事</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffe2d0'/%3E%3Cstop offset='1' stop-color='%23e99477'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%23f5f0e6'/%3E%3Cpath d='M33 13c12 0 21 8 21 19S45 51 33 51 12 43 12 32s9-19 21-19Z' fill='url(%23g)'/%3E%3Ccircle cx='25' cy='25' r='5' fill='%23fff' opacity='.55'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <noscript>
+    <p class="noscript-note">请启用 JavaScript，才能把今天的事放进泡泡里。</p>
+  </noscript>
+
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient-orb ambient-orb--a"></span>
+    <span class="ambient-orb ambient-orb--b"></span>
+    <span class="ambient-orb ambient-orb--c"></span>
+  </div>
+
+  <div class="app" id="app">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div class="brand-copy">
+          <p class="brand-name">记得</p>
+          <p class="brand-sub">泡泡记事</p>
+        </div>
+      </div>
+      <div class="header-date" id="headerDate" aria-label="今天的日期">
+        <span id="headerWeek">周日</span>
+        <strong id="headerDay">12.07</strong>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs" role="tablist" aria-label="页面切换" data-active="today">
+      <span class="tab-glider" aria-hidden="true"></span>
+      <button class="tab is-active" id="tabToday" type="button" role="tab" aria-selected="true" aria-controls="todayPage" tabindex="0">
+        <span>今天</span>
+      </button>
+      <button class="tab" id="tabHistory" type="button" role="tab" aria-selected="false" aria-controls="historyPage" tabindex="-1">
+        <span>历史</span>
+        <span class="tab-badge" id="historyBadge" hidden>0</span>
+      </button>
+    </nav>
+
+    <main class="pages">
+      <section class="page page--today" id="todayPage" role="tabpanel" aria-labelledby="tabToday" tabindex="0">
+        <div class="page-scroll today-scroll" id="todayScroll">
+          <div class="page-heading">
+            <div class="heading-copy">
+              <p class="eyebrow" id="todayEyebrow">今日 · 周日</p>
+              <h1>今天</h1>
+              <p class="heading-sub">轻轻记下，慢慢发生。</p>
+            </div>
+            <div class="count-orb" id="todayCountOrb" aria-live="polite">
+              <strong id="todayCount">0</strong>
+              <span>件事</span>
+            </div>
+          </div>
+
+          <div class="bubble-list" id="bubbleList" role="list"></div>
+
+          <div class="empty-state" id="todayEmpty">
+            <div class="empty-orbs" aria-hidden="true">
+              <span class="empty-orb empty-orb--one"></span>
+              <span class="empty-orb empty-orb--two"></span>
+              <span class="empty-orb empty-orb--three"></span>
+              <span class="empty-orb empty-orb--four"></span>
+            </div>
+            <h2>今天还没有泡泡</h2>
+            <p>写下一件小事，让它慢慢浮起来。</p>
+            <button class="empty-cta" id="emptyCta" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              记下第一件事
+            </button>
+          </div>
+        </div>
+
+        <div class="composer-dock">
+          <p class="gesture-note" id="gestureNote" hidden>轻点变灰 · 双击详情 · 长按拖动</p>
+          <form class="composer" id="addForm" autocomplete="off" novalidate>
+            <span class="input-bubble" aria-hidden="true"></span>
+            <label class="sr-only" for="itemInput">记下一件事</label>
+            <input id="itemInput" name="item" type="text" maxlength="80" placeholder="记下一件小事…" enterkeyhint="done" inputmode="text">
+            <button class="add-button" id="addButton" type="submit" aria-label="添加泡泡">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section class="page page--history" id="historyPage" role="tabpanel" aria-labelledby="tabHistory" tabindex="0" hidden>
+        <div class="page-scroll history-scroll" id="historyScroll">
+          <div class="page-heading page-heading--history">
+            <div class="heading-copy">
+              <p class="eyebrow">收好的日子</p>
+              <h1>以前</h1>
+              <p class="heading-sub">泡泡落进时间里，也还在。</p>
+            </div>
+            <div class="count-orb count-orb--history" id="historyCountOrb">
+              <strong id="historyDayCount">0</strong>
+              <span>天</span>
+            </div>
+          </div>
+
+          <div class="history-list" id="historyList"></div>
+
+          <div class="empty-state empty-state--history" id="historyEmpty" hidden>
+            <div class="empty-orbs empty-orbs--history" aria-hidden="true">
+              <span class="empty-orb empty-orb--one"></span>
+              <span class="empty-orb empty-orb--two"></span>
+              <span class="empty-orb empty-orb--three"></span>
+              <span class="empty-orb empty-orb--four"></span>
+            </div>
+            <h2>还没有以前的日子</h2>
+            <p>今天记下的泡泡，明天会在这里落座。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+      <span id="toastMessage"></span>
+      <button id="toastAction" type="button" hidden>撤销</button>
+    </div>
+  </div>
+
+  <div class="drag-hint" id="dragHint" hidden>拖动到新位置，松手放下</div>
+
+  <div class="sheet-layer" id="sheetLayer" hidden>
+    <div class="sheet-backdrop" id="sheetBackdrop" aria-hidden="true"></div>
+    <section class="detail-sheet" id="detailSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-describedby="sheetPreview">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <header class="sheet-head">
+        <div>
+          <p class="eyebrow" id="sheetEyebrow">今天 · 补充详情</p>
+          <h2 id="sheetTitle">这件事的细节</h2>
+        </div>
+        <button class="icon-button" id="sheetClose" type="button" aria-label="关闭详情">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+
+      <div class="sheet-preview" id="sheetPreview">
+        <span class="sheet-preview-dot" aria-hidden="true"></span>
+        <div class="sheet-preview-copy">
+          <p class="sheet-preview-meta" id="sheetPreviewMeta">今天 · 双击的泡泡</p>
+          <p class="sheet-preview-text" id="sheetPreviewText"></p>
+        </div>
+      </div>
+
+      <div class="detail-field" id="detailField">
+        <label class="sr-only" for="detailInput">补充详情</label>
+        <textarea id="detailInput" rows="5" maxlength="1000" placeholder="记下地点、心情，或者接下来要做的事…"></textarea>
+        <span class="detail-count" id="detailCount" aria-hidden="true">0 / 1000</span>
+      </div>
+
+      <div class="detail-readonly" id="detailReadonly" hidden>
+        <p id="detailReadonlyText"></p>
+      </div>
+
+      <div class="sheet-actions">
+        <button class="text-button danger" id="deleteItem" type="button">删除这件事</button>
+        <button class="button-primary" id="sheetPrimary" type="button">保存</button>
+      </div>
+    </section>
+  </div>
+
+  <p class="sr-only" id="liveStatus" aria-live="polite"></p>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
